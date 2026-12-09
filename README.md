@@ -41,10 +41,10 @@ reping version
 
 其它平台从下载页 <https://reping.ai/download> 获取对应安装包。
 
-安装后登录（个人访问令牌，PAT）：
+安装后登录（个人访问令牌，PAT；默认服务器即 `https://reping.ai`）：
 
 ```bash
-reping auth login --server https://reping.ai
+reping auth login
 reping auth status
 ```
 
