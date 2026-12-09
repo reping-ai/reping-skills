@@ -21,12 +21,13 @@ PAT 绑定一个组织与一个用户，形态以 `sk-rp-v1-` 开头。一次登
 
 ```bash
 reping auth login                      # 交互式输入（不回显）；或从管道读一行
-reping auth login --server http://localhost:3001
-printf '%s' "$REPING_PAT" | reping auth login --server http://localhost:3001
+printf '%s' "$REPING_PAT" | reping auth login
 reping auth status                     # 未登录时退出码为 4
 reping auth status --output json       # { server, logged_in, user_id, user_name, org_id, org_name, token_hint, logged_in_at }
 reping auth logout                     # 只删本机副本；令牌本身仍有效，作废需到 Web 令牌页撤销
 ```
+
+不带 `--server` 时登录默认服务器 `https://reping.ai`；登录本地/测试服务器时再显式传 `--server http://localhost:3001`。
 
 `--token` 会进入 shell 历史，交互或管道输入更安全。令牌必须以 `sk-rp-v1-` 开头，否则以用法错误（退出码 2）拒绝。登录时会先用 `GET /api/me` 校验令牌，被拒（无效、过期或已撤销）返回退出码 4。
 
